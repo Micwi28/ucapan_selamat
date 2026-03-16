@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ucapan Selamat Bertugas - Papa Koeswo</title>
+    <style>
+      /* CSS RESET & VARIABLES */
+      :root {
+        --primary-gold: #d4af37; /* Emas Klasik */
+        --shining-gold: #fdf2b3; /* Emas Terang untuk Inti Bintang */
+        --dark-blue: #020817; /* Biru Tua Sangat Gelap (Hampir Hitam) untuk kontras bintang */
+        --soft-white: #f1f3f5;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background-color: var(--dark-blue);
+        /* Menambahkan gradient radial lembut pada latar belakang */
+        background-image: radial-gradient(
+          circle at center,
+          #0a192f 0%,
+          #020817 100%
+        );
+        font-family:
+          "Georgia", "Times New Roman", Times, serif; /* Font Serif untuk kesan formal/khidmat */
+        overflow: hidden;
+        color: var(--soft-white);
+      }
+
+      /* Latar Belakang Canvas Bintang */
+      #particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+
+      /* Kartu Ucapan - Gaya Glassmorphism */
+      .card {
+        position: relative;
+        z-index: 2; /* Di atas bintang */
+        background: rgba(255, 255, 255, 0.03); /* Sangat transparan */
+        backdrop-filter: blur(12px); /* Efek blur */
+        padding: 3.5rem;
+        border-radius: 25px;
+        border: 1px solid rgba(212, 175, 55, 0.25); /* Border emas tipis */
+        text-align: center;
+        max-width: 550px;
+        width: 85%; /* Responsif di layar kecil */
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        transform: translateY(30px);
+        opacity: 0;
+        animation: slideUpFade 1.2s ease-out forwards;
+      }
+
+      @keyframes slideUpFade {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h1 {
+        color: var(--primary-gold);
+        font-size: 2.2rem;
+        margin-top: 0;
+        margin-bottom: 1rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        font-family:
+          "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* Font Sans-serif untuk Judul */
+        text-shadow: 0 0 10px rgba(212, 175, 55, 0.5); /* Efek cahaya */
+      }
+
+      .divider {
+        height: 1px;
+        width: 80px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--primary-gold),
+          transparent
+        );
+        margin: 20px auto;
+      }
+
+      p {
+        line-height: 1.9;
+        font-size: 1.2rem;
+        margin-bottom: 1.2rem;
+        font-style: italic;
+      }
+
+      .papa-name {
+        font-weight: bold;
+        color: var(--primary-gold);
+        font-size: 1.3rem;
+        font-style: normal;
+      }
+
+      .blessing {
+        font-weight: bold;
+        color: var(--primary-gold);
+        margin-top: 2.5rem;
+        font-size: 1.1rem;
+        display: block;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        text-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+      }
+
+      /* Media Query untuk Mobile */
+      @media (max-width: 600px) {
+        .card {
+          padding: 2rem;
+        }
+        h1 {
+          font-size: 1.6rem;
+        }
+        p {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="particles"></canvas>
+
+    <div class="card">
+      <h1>Selamat Papa❤️</h1>
+      <div class="divider"></div>
+      <p>
+        "Selamat menjalankan Tugas barunya. Kiranya Tuhan memberi kekuatan dan
+        kesehatan untuk pekerjaan baru yang diemban. Dan Hikmat Tuhan selalu
+        beserta. Amin."
+      </p>
+      <div class="divider"></div>
+      <span class="blessing">God Bless You</span>
+    </div>
+
+    <script>
+      // --- LOGIKA JS UNTUK BINTANG (STARS) ---
+      const canvas = document.getElementById("particles");
+      const ctx = canvas.getContext("2d");
+      let starsArray;
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      class Star {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          // Ukuran dasar bintang
+          this.size = Math.random() * 2 + 0.5;
+          // Kecepatan gerakan ke atas (diperlambat)
+          this.speedY = Math.random() * 0.3 + 0.1;
+          // Properti untuk efek kelap-kelip (twinkle)
+          this.opacity = Math.random();
+          this.twinkleSpeed = Math.random() * 0.02 + 0.005;
+          // Jumlah pilar cahaya bintang (4 atau 5)
+          this.spikes = Math.random() > 0.5 ? 4 : 5;
+        }
+
+        // Metode untuk memperbarui posisi dan efek kelap-kelip
+        update() {
+          this.y -= this.speedY; // Bergerak ke atas
+          // Jika bintang keluar dari atas layar, reset ke bawah
+          if (this.y < -10) this.y = canvas.height + 10;
+
+          // Logika Kelap-kelip
+          this.opacity += this.twinkleSpeed;
+          if (this.opacity > 1 || this.opacity < 0.2) {
+            this.twinkleSpeed = -this.twinkleSpeed;
+          }
+        }
+
+        // Metode untuk menggambar bentuk bintang (Star Shape)
+        draw() {
+          ctx.save();
+          ctx.globalAlpha = this.opacity; // Terapkan opacity yang berubah-ubah
+          ctx.fillStyle = "#fdf2b3"; // Warna inti emas terang
+
+          // Menambahkan Glow/Cahaya di sekitar bintang
+          ctx.shadowBlur = this.size * 4;
+          ctx.shadowColor = "#d4af37";
+
+          // Mulai menggambar bentuk bintang
+          ctx.beginPath();
+
+          let rot = (Math.PI / 2) * 3;
+          let x = this.x;
+          let y = this.y;
+          let step = Math.PI / this.spikes;
+          let outerRadius = this.size * 2.5; // Jari-jari pilar luar
+          let innerRadius = this.size; // Jari-jari inti dalam
+
+          ctx.moveTo(this.x, this.y - outerRadius);
+
+          for (let i = 0; i < this.spikes; i++) {
+            x = this.x + Math.cos(rot) * outerRadius;
+            y = this.y + Math.sin(rot) * outerRadius;
+            ctx.lineTo(x, y);
+            rot += step;
+
+            x = this.x + Math.cos(rot) * innerRadius;
+            y = this.y + Math.sin(rot) * innerRadius;
+            ctx.lineTo(x, y);
+            rot += step;
+          }
+
+          ctx.lineTo(this.x, this.y - outerRadius);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.restore(); // Mengembalikan state canvas agar glow tidak mempengaruhi objek lain
+        }
+      }
+
+      // Membuat sekumpulan bintang
+      function init() {
+        starsArray = [];
+        let numberOfStars = 120; // Jumlah bintang
+        if (window.innerWidth < 600) numberOfStars = 60; // Lebih sedikit di HP agar tidak berat
+
+        for (let i = 0; i < numberOfStars; i++) {
+          starsArray.push(new Star());
+        }
+      }
+
+      // Loop Animasi
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < starsArray.length; i++) {
+          starsArray[i].update();
+          starsArray[i].draw();
+        }
+        requestAnimationFrame(animate);
+      }
+
+      // Mengatasi perubahan ukuran layar
+      window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        init(); // Buat ulang bintang sesuai ukuran layar baru
+      });
+
+      // Menjalankan
+      init();
+      animate();
+    </script>
+  </body>
+</html>
